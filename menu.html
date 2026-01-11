@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  
+  <title>Menu Collection | Cave Senja - The Scholar's Archive</title>
+  <meta name="description" content="Jelajahi menu kurasi Cave Senja. Kopi artisan dan hidangan lezat dalam suasana Dark Academia yang menenangkan. Jakarta Selatan.">
+  <meta name="keywords" content="Kopi Jakarta Selatan, Cafe Dark Academia, Menu Kopi Artisan, Cave Senja, Tempat Nongkrong Jakarta, Menu Makanan, Harga Kopi">
+  <meta name="author" content="Cave Senja">
+  <meta name="robots" content="index, follow">
+
+  <meta property="og:type" content="restaurant.menu">
+  <meta property="og:title" content="Menu Collection | Cave Senja">
+  <meta property="og:description" content="Kurasi rasa untuk menemani diskusi berat maupun lamunan senja Anda.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1541167760496-1628856ab772">
+  <meta property="og:url" content="https://cavesenja.com/menu">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+      tailwind.config = {
+          theme: {
+              extend: {
+                  colors: {
+                      bg: { 
+                          DEFAULT: '#1C1714', // Deep Mahogany
+                          alt: '#251E19',     // Aged Oak
+                          paper: '#E8DFD4'    // Antique Parchment
+                      },
+                      text: { 
+                          primary: '#E8DFD4', // Parchment
+                          secondary: '#9C8B7A', // Faded Ink
+                          muted: '#3D332B',   // Worn Leather
+                          dark: '#1C1714'
+                      },
+                      accent: { 
+                          DEFAULT: '#C9A962', // Polished Brass
+                          light: '#D4B872',
+                          dark: '#B8953F',
+                          crimson: '#8B2635'  // Library Crimson
+                      },
+                      border: { 
+                          DEFAULT: '#4A3F35' // Wood Grain
+                      }
+                  },
+                  fontFamily: {
+                      heading: ['"Cormorant Garamond"', 'serif'],
+                      body: ['"Crimson Pro"', 'serif'],
+                      display: ['"Cinzel"', 'serif'],
+                  },
+                  backgroundImage: {
+                      'brass-gradient': 'linear-gradient(180deg, #D4B872 0%, #C9A962 50%, #B8953F 100%)',
+                  },
+                  boxShadow: {
+                      'engraved': 'inset 0 1px 0 rgba(255,255,255,0.2), inset 0 -1px 0 rgba(0,0,0,0.2), 0 2px 8px rgba(0,0,0,0.3)',
+                      'glow': '0 4px 12px rgba(201,169,98,0.3)',
+                  },
+                  letterSpacing: {
+                      'widest-xl': '0.25em',
+                  }
+              }
+          }
+      }
+  </script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Cave Senja",
+    "image": "https://images.unsplash.com/photo-1541167760496-1628856ab772",
+    "priceRange": "$$",
+    "servesCuisine": "Coffee, Fusion",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Jalan Kopi No. 10",
+      "addressLocality": "Jakarta Selatan",
+      "addressRegion": "DKI Jakarta",
+      "addressCountry": "ID"
+    },
+    "telephone": "+6281234567890",
+    "hasMenu": {
+      "@type": "Menu",
+      "name": "The Collection",
+      "hasMenuSection": [
+        {
+          "@type": "MenuSection",
+          "name": "Minuman (Elixirs)",
+          "hasMenuItem": [
+            {
+              "@type": "MenuItem",
+              "name": "Cave Signature Latte",
+              "description": "Espresso blend house dengan susu steam dan hint aren.",
+              "offers": { "@type": "Offer", "price": "35000", "priceCurrency": "IDR" }
+            }
+          ]
+        }
+      ]
+    }
+  }
+  </script>
+
+  <style>
+    :root{
+      /* Palet Warna Cave Senja (Disamakan dengan Tailwind Config) */
+      --bg0: #1C1714;
+      --bg1: #251E19;
+      --card: rgba(37, 30, 25, 0.95);
+      --text: #E8DFD4;
+      --muted: #9C8B7A;
+      --line: #4A3F35;
+      --copper: #C9A962; 
+      --radius: 4px; 
+      --container: 1120px;
+    }
+
+    /* 1. ATMOSPHERIC OVERLAYS (Dari Hero) */
+    .texture-overlay {
+        position: fixed;
+        top: 0; left: 0; width: 100%; height: 100%;
+        pointer-events: none;
+        z-index: 50;
+        opacity: 0.04;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    .vignette-overlay {
+        position: fixed;
+        top: 0; left: 0; width: 100%; height: 100%;
+        pointer-events: none;
+        z-index: 49;
+        background: radial-gradient(ellipse at center, transparent 0%, transparent 40%, rgba(28,23,20,0.7) 100%);
+    }
+
+    /* Utilitas Visual Menu */
+    .glass{
+      background: var(--card);
+      border:1px solid var(--line);
+      backdrop-filter: blur(14px);
+    }
+    .card{
+      background: rgba(255,255,255,.02);
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 12px 30px rgba(0,0,0,.35);
+      transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+    }
+    .card:hover{
+      transform: translateY(-4px);
+      border-color: var(--copper);
+      box-shadow: 0 18px 44px rgba(0,0,0,.5);
+    }
+    
+    /* Tombol & Input Custom */
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:.55rem;
+      padding:.92rem 1.15rem; border-radius: 2px; border: 1px solid transparent;
+      cursor:pointer; transition: all .2s ease;
+      font-family: 'Cinzel', serif; letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.8rem;
+    }
+    .btn-primary{
+      background: linear-gradient(180deg, #D4B872 0%, #C9A962 100%);
+      color: #1C1714; font-weight: 700;
+      box-shadow: 0 4px 15px rgba(201,169,98,0.2);
+    }
+    .btn-primary:hover{ filter: brightness(1.1); transform: translateY(-1px); }
+    .btn-ghost{
+      background: rgba(255,255,255,.02);
+      border-color: var(--line); color: var(--text);
+    }
+    .btn-ghost:hover{ border-color: var(--copper); color: var(--copper); }
+    .btn-sm{ padding:.6rem .85rem; font-size:.75rem; }
+
+    .iconbtn{
+      width: 32px; height: 32px; border-radius: 2px;
+      border:1px solid var(--line); background: rgba(255,255,255,.04);
+      color: var(--text); cursor:pointer; display: grid; place-items: center;
+      transition: all 0.2s;
+    }
+    .iconbtn:hover{ border-color: var(--copper); color: var(--copper); }
+
+    input, select, textarea{
+      width: 100%; padding: .75rem; border-radius: 2px;
+      border: 1px solid var(--line); background: var(--bg1);
+      color: var(--text); outline:none; font-family: 'Crimson Pro', serif; font-size: 1.05rem;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--copper); }
+    
+    /* Main Layout */
+    .container-custom {
+      width:min(var(--container), calc(100% - 40px)); margin-inline:auto;
+    }
+
+    /* Filters */
+    .filters-wrap{ padding: 18px; display:flex; justify-content:space-between; gap: 14px; align-items:center; flex-wrap: wrap; }
+    .f-title{ font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600; color: var(--copper); }
+    .f-controls{ display:flex; gap: 10px; align-items:end; flex-wrap: wrap; }
+    .f-field{ display:flex; flex-direction:column; gap: 4px; min-width: 160px; }
+    .f-lbl{ color: var(--muted); font-size:.75rem; font-family: 'Cinzel', serif; }
+
+    /* Menu Grid & Sekat */
+    .menu-grid{
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    /* SEKAT / DIVIDER STYLE */
+    .category-separator {
+      grid-column: 1 / -1; 
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--line);
+      font-family: 'Cinzel', serif;
+      font-size: 1.25rem;
+      color: var(--copper);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .category-separator::after {
+      content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--line), transparent);
+    }
+
+    .menu-card{ display:flex; flex-direction:column; min-height: 380px; position: relative; }
+    /* Sepia effect moved to class logic, keeping structure */
+    .menu-img{ height: 180px; width:100%; object-fit: cover; filter: sepia(0.6) contrast(0.95); transition: filter 0.5s; }
+    .menu-card:hover .menu-img { filter: sepia(0) contrast(1); }
+    
+    .menu-body{ padding: 16px; display:flex; flex-direction:column; gap: 12px; flex:1; }
+    .menu-name{ font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 600; line-height: 1.1; color: var(--text); }
+    .menu-cat{ 
+      font-size:.7rem; padding: .2rem .5rem; border:1px solid var(--line); 
+      color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; align-self: flex-start;
+    }
+    .menu-desc{ color: var(--muted); line-height: 1.6; font-size:.95rem; font-style: italic; }
+    .menu-price{ font-family: 'Cinzel', serif; font-weight: 700; color: var(--copper); font-size: 1.1rem; }
+    
+    /* Modals (Cart/Checkout) */
+    .modal-backdrop, .platform-backdrop{
+      position:fixed; inset:0; background: rgba(0,0,0,.8); backdrop-filter: blur(4px);
+      opacity:0; pointer-events:none; transition: opacity .2s; z-index:1000;
+    }
+    .modal, .platform-modal{
+      position:fixed; inset:0; display:grid; place-items:center; padding: 18px;
+      opacity:0; pointer-events:none; transition: opacity .2s; z-index:1001;
+    }
+    .open{ opacity:1; pointer-events:auto; }
+    
+    .modal-shell, .platform-shell{
+      background: var(--bg1); border: 1px solid var(--copper);
+      box-shadow: 0 0 30px rgba(201,169,98,0.15); border-radius: 4px;
+      width: min(1000px, 100%); max-height: 90vh; overflow-y: auto; position: relative;
+    }
+    .modal-head{
+      background: var(--bg0); border-bottom: 1px solid var(--line);
+      padding: 16px; display:flex; justify-content:space-between; align-items:center;
+      position: sticky; top: 0; z-index: 10;
+    }
+    .modal-title{ font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: var(--copper); }
+    
+    /* FAB Styles (Matched to Tentang Kami) */
+    .fab-container { position: fixed; bottom: 30px; right: 30px; z-index: 9999; display: flex; flex-direction: column; gap: 15px; }
+    .fab-btn {
+        width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+        background: #1C1714; border: 1px solid #C9A962; box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+        cursor: pointer; transition: all 0.3s; color: #C9A962;
+    }
+    .fab-btn:hover { background: #C9A962; color: #1C1714; transform: scale(1.1); }
+    .fab-top { opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+    .fab-top.show { opacity: 1; pointer-events: auto; }
+
+    /* Responsive */
+    @media (max-width: 900px){ .menu-grid{ grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px){ .menu-grid{ grid-template-columns: 1fr; } .filters-wrap { flex-direction: column; align-items: stretch; } }
+  </style>
+</head>
+
+<body class="font-body text-text-primary bg-bg antialiased overflow-x-hidden">
+
+  <div class="texture-overlay"></div>
+  <div class="vignette-overlay"></div>
+
+  <nav class="fixed w-full z-[100] bg-bg/95 backdrop-blur-sm border-b border-border shadow-lg transition-all duration-300">
+      <div class="max-w-6xl mx-auto px-6">
+          <div class="flex items-center justify-between h-24">
+              <div class="flex-shrink-0 flex items-center gap-3 group cursor-pointer">
+                  <div class="w-10 h-10 rounded-full border border-accent flex items-center justify-center bg-bg-alt group-hover:bg-accent/10 transition-colors">
+                      <i class="fas fa-feather-alt text-accent"></i>
+                  </div>
+                  <div>
+                      <h1 class="font-display text-xl tracking-widest-xl text-accent uppercase">Cave Senja</h1>
+                      <p class="font-heading text-xs text-text-secondary tracking-widest uppercase">Est. MMXXIV</p>
+                  </div>
+              </div>
+              
+              <div class="hidden md:flex items-center space-x-12">
+                  <a href="index.html" class="font-display text-xs tracking-widest hover:text-accent transition-colors uppercase">Beranda</a>
+                  <a href="tentang-kami.html" class="font-display text-xs tracking-widest hover:text-accent transition-colors uppercase">Tentang</a>
+                  <a href="menu.html" class="font-display text-xs tracking-widest text-accent border-b border-accent transition-colors uppercase">Menu</a>
+                  <a href="blog.html" class="font-display text-xs tracking-widest hover:text-accent transition-colors uppercase">Blog</a>
+                  <a href="galeri.html" class="font-display text-xs tracking-widest hover:text-accent transition-colors uppercase">Gallery</a>
+                  
+                  <button class="relative group ml-4" id="navCheckout">
+                    <i class="fas fa-shopping-basket text-accent text-xl group-hover:text-white transition-colors"></i>
+                    <span class="absolute -top-2 -right-2 w-5 h-5 bg-accent-crimson text-white text-[10px] grid place-items-center rounded-full" id="cartBadge" style="display:none;">0</span>
+                  </button>
+              </div>
+
+              <div class="md:hidden flex items-center gap-6">
+                  <button class="relative group" onclick="document.getElementById('navCheckout').click()">
+                    <i class="fas fa-shopping-basket text-accent text-xl"></i>
+                    <span class="absolute -top-2 -right-2 w-5 h-5 bg-accent-crimson text-white text-[10px] grid place-items-center rounded-full" id="cartBadgeMobile" style="display:none;">0</span>
+                  </button>
+
+                  <button onclick="toggleMenu()" class="text-accent text-xl cursor-pointer hover:text-white transition">
+                      <i class="fas fa-bars"></i>
+                  </button>
+              </div>
+          </div>
+      </div>
+
+      <div id="mobile-menu" class="hidden md:hidden bg-bg-alt border-t border-border absolute w-full left-0">
+          <div class="px-6 py-4 space-y-4 text-center">
+              <a href="index.html" class="block font-display text-xs tracking-widest hover:text-accent uppercase py-2">Beranda</a>
+              <a href="tentang-kami.html" class="block font-display text-xs tracking-widest hover:text-accent uppercase py-2">Tentang</a>
+              <a href="menu.html" class="block font-display text-xs tracking-widest text-accent uppercase py-2">Menu</a>
+              <a href="blog.html" class="block font-display text-xs tracking-widest hover:text-accent uppercase py-2">Blog</a>
+              <a href="galeri.html" class="block font-display text-xs tracking-widest hover:text-accent uppercase py-2">Gallery</a>
+          </div>
+      </div>
+  </nav>
+
+  <main id="menu" class="relative z-10 pt-24 pb-20">
+    
+    <header class="py-16 text-center border-b border-border bg-bg-alt/30 relative overflow-hidden">
+        <div class="absolute inset-0 bg-brass-gradient opacity-5"></div>
+        <div class="container-custom relative z-10">
+            <span class="font-display text-xs text-accent tracking-[0.3em] uppercase block mb-3">Volume III</span>
+            <h1 class="font-heading text-5xl md:text-6xl text-text-primary mb-4">The Menu Collection</h1>
+            <p class="font-body text-text-secondary text-lg italic max-w-2xl mx-auto">
+                "Kurasi rasa untuk menemani diskusi berat maupun lamunan senja Anda."
+            </p>
+            <div class="mt-6 flex justify-center gap-4 text-sm text-accent font-display">
+                <span><i class="fas fa-check-circle mr-2"></i>Dine-in</span>
+                <span><i class="fas fa-check-circle mr-2"></i>Take Away</span>
+                <span><i class="fas fa-check-circle mr-2"></i>Delivery</span>
+            </div>
+        </div>
+    </header>
+
+    <section class="container-custom mt-8">
+      <div class="glass filters-wrap">
+        <div class="f-left">
+          <div class="f-title">Pencarian</div>
+          <div class="text-text-muted text-sm mt-1">Temukan eliksir atau hidangan favoritmu.</div>
+        </div>
+
+        <div class="f-controls">
+          <label class="f-field">
+            <span class="f-lbl">Cari Nama</span>
+            <input id="searchInput" type="text" placeholder="Exp: Kopi Senja..." autocomplete="off"/>
+          </label>
+
+          <label class="f-field">
+            <span class="f-lbl">Kategori</span>
+            <select id="catSelect">
+              <option value="all">Semua Kategori</option>
+              <option value="minuman">Minuman (Elixir)</option>
+              <option value="makanan_ringan">Makanan Ringan (Light)</option>
+              <option value="makanan_berat">Makanan Berat (Heavy)</option>
+            </select>
+          </label>
+
+          <label class="f-field">
+            <span class="f-lbl">Urutan</span>
+            <select id="sortSelect">
+              <option value="popular">Rekomendasi</option>
+              <option value="low">Harga Terendah</option>
+              <option value="high">Harga Tertinggi</option>
+            </select>
+          </label>
+
+          <button class="btn btn-ghost" id="clearFilter" type="button">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="container-custom">
+      <div class="menu-grid" id="menuGrid"></div>
+      
+      <div class="mt-12 p-6 border border-border bg-bg-alt/50 rounded-sm">
+        <h3 class="font-heading text-2xl text-accent mb-4">Panduan Pemesanan</h3>
+        <ol class="list-decimal list-inside text-text-secondary space-y-2 font-body">
+            <li>Pilih menu yang Anda inginkan dengan klik tombol <b>Pesan</b>.</li>
+            <li>Klik icon keranjang di pojok kanan atas untuk melihat ringkasan.</li>
+            <li>Pilih <b>Order On The Spot</b> untuk mendapatkan Nota Digital (isi form & pilih pembayaran).</li>
+            <li>Atau pilih <b>Aplikasi Ojol</b> untuk dialihkan ke halaman merchant kami.</li>
+        </ol>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="platform-backdrop" id="platformBackdrop"></div>
+  <div class="platform-modal" id="platformModal">
+    <div class="platform-shell">
+      <div class="modal-head">
+        <div class="modal-title">Pilih Metode Pesan</div>
+        <button class="iconbtn" id="closePlatform">✕</button>
+      </div>
+      <div class="p-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <a class="card p-4 flex flex-col gap-2 hover:border-accent group" href="#" id="pfShopee" target="_blank">
+            <div class="text-3xl">🛵</div>
+            <div class="font-display text-lg text-text-primary group-hover:text-accent">ShopeeFood</div>
+            <div class="text-text-muted text-sm">Buka aplikasi Shopee</div>
+          </a>
+          <a class="card p-4 flex flex-col gap-2 hover:border-accent group" href="#" id="pfGrab" target="_blank">
+            <div class="text-3xl">🚗</div>
+            <div class="font-display text-lg text-text-primary group-hover:text-accent">GrabFood</div>
+            <div class="text-text-muted text-sm">Buka aplikasi Grab</div>
+          </a>
+          <a class="card p-4 flex flex-col gap-2 hover:border-accent group" href="#" id="pfGojek" target="_blank">
+            <div class="text-3xl">🏍️</div>
+            <div class="font-display text-lg text-text-primary group-hover:text-accent">GoFood</div>
+            <div class="text-text-muted text-sm">Buka aplikasi Gojek</div>
+          </a>
+          <button class="card p-4 flex flex-col gap-2 border-accent bg-accent/10 hover:bg-accent/20 text-left" id="pfOTS">
+            <div class="text-3xl">☕</div>
+            <div class="font-display text-lg text-accent">Order On The Spot</div>
+            <div class="text-text-muted text-sm">Isi form & dapatkan nota digital</div>
+          </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop"></div>
+  <div class="modal" id="modal">
+    <div class="modal-shell">
+      <div class="modal-head">
+        <div>
+          <div class="modal-title">Konfirmasi Pesanan</div>
+          <div class="text-text-muted text-sm">Cave Senja Digital Invoice</div>
+        </div>
+        <button class="iconbtn" id="closeModal">✕</button>
+      </div>
+
+      <div class="p-6 grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div class="flex flex-col gap-4">
+            <div class="p-4 border border-border bg-bg-alt/50">
+                <h4 class="font-display text-accent mb-4 border-b border-border pb-2">Data Tamu</h4>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="flex flex-col gap-1">
+                        <label class="text-xs text-muted uppercase">Nama</label>
+                        <input id="custName" type="text" placeholder="Nama Anda" />
+                    </div>
+                    <div class="flex flex-col gap-1">
+                        <label class="text-xs text-muted uppercase">WhatsApp</label>
+                        <input id="custPhone" type="tel" placeholder="08..." />
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4 mt-4">
+                    <div class="flex flex-col gap-1">
+                        <label class="text-xs text-muted uppercase">Layanan</label>
+                        <select id="fulfillment">
+                            <option value="dinein">Dine-in (Makan di tempat)</option>
+                            <option value="takeaway">Take Away (Bungkus)</option>
+                            <option value="delivery">Delivery (Kirim)</option>
+                        </select>
+                    </div>
+                    <div class="flex flex-col gap-1">
+                        <label class="text-xs text-muted uppercase">Waktu</label>
+                        <input id="pickupTime" type="time" />
+                    </div>
+                </div>
+                <div class="flex flex-col gap-1 mt-4" id="addrField" style="display:none;">
+                    <label class="text-xs text-muted uppercase">Alamat Lengkap</label>
+                    <textarea id="custAddress" rows="2"></textarea>
+                </div>
+                <div class="flex flex-col gap-1 mt-4">
+                    <label class="text-xs text-muted uppercase">Catatan Khusus</label>
+                    <textarea id="notes" rows="2" placeholder="Less sugar, extra hot..."></textarea>
+                </div>
+            </div>
+
+            <div class="p-4 border border-border bg-bg-alt/50">
+                <h4 class="font-display text-accent mb-4 border-b border-border pb-2">Metode Pembayaran</h4>
+                <div class="grid grid-cols-3 gap-2 text-sm">
+                    <label class="cursor-pointer border border-border p-2 text-center hover:border-accent has-[:checked]:border-accent has-[:checked]:bg-accent/10">
+                        <input type="radio" name="pay" value="bri" checked class="hidden"> BRI
+                    </label>
+                    <label class="cursor-pointer border border-border p-2 text-center hover:border-accent has-[:checked]:border-accent has-[:checked]:bg-accent/10">
+                        <input type="radio" name="pay" value="bca" class="hidden"> BCA
+                    </label>
+                    <label class="cursor-pointer border border-border p-2 text-center hover:border-accent has-[:checked]:border-accent has-[:checked]:bg-accent/10">
+                        <input type="radio" name="pay" value="qris" class="hidden"> QRIS
+                    </label>
+                    <label class="cursor-pointer border border-border p-2 text-center hover:border-accent has-[:checked]:border-accent has-[:checked]:bg-accent/10">
+                        <input type="radio" name="pay" value="cash" class="hidden"> Tunai
+                    </label>
+                </div>
+                <div id="payInfo" class="mt-3 text-sm text-text-muted italic bg-black/20 p-2"></div>
+            </div>
+        </div>
+
+        <div class="flex flex-col gap-4">
+            <div class="p-4 border border-border bg-bg-alt/50">
+                <h4 class="font-display text-accent mb-4 border-b border-border pb-2">Keranjang</h4>
+                <div id="cartList" class="flex flex-col gap-3 max-h-[200px] overflow-y-auto pr-2"></div>
+                
+                <div class="mt-4 pt-4 border-t border-border space-y-1 text-sm font-body">
+                    <div class="flex justify-between text-muted"><span>Subtotal</span><span id="sumSubtotal">Rp0</span></div>
+                    <div class="flex justify-between text-muted"><span>Service (5%)</span><span id="sumService">Rp0</span></div>
+                    <div class="flex justify-between text-muted"><span>Tax (10%)</span><span id="sumTax">Rp0</span></div>
+                    <div class="flex justify-between text-accent font-bold text-lg mt-2 pt-2 border-t border-border/50">
+                        <span>TOTAL</span><span id="sumGrand">Rp0</span>
+                    </div>
+                </div>
+
+                <div class="flex gap-2 mt-6">
+                    <button class="btn btn-ghost flex-1" id="clearCart">Hapus</button>
+                    <button class="btn btn-primary flex-1" id="submitOrder">Buat Pesanan</button>
+                </div>
+            </div>
+
+            <div class="p-4 border border-border bg-[#15110f]">
+                <h4 class="font-display text-accent mb-2">Nota Sementara</h4>
+                <div id="invoicePreview" class="font-mono text-xs leading-relaxed text-text-muted p-2 border border-border/30"></div>
+                <p class="text-[10px] text-text-muted mt-2">*Salin nota ini dan kirim ke WhatsApp Kasir.</p>
+                <button class="btn btn-ghost btn-sm w-full mt-2" id="copyInvoice">Salin Nota</button>
+            </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-bg border-t border-border pt-20 pb-10 relative">
+      <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12 text-center md:text-left">
+          <div class="md:col-span-2">
+              <h5 class="font-display text-2xl text-accent mb-6 tracking-widest">CAVE SENJA</h5>
+              <p class="font-body text-text-secondary text-lg italic mb-6">"Where every sip tells a story."</p>
+          </div>
+          <div>
+              <h6 class="font-display text-xs text-text-primary uppercase tracking-[0.2em] mb-6">Lokasi</h6>
+              <p class="text-text-secondary font-body">Jalan Kopi No. 10<br>Jakarta Selatan</p>
+          </div>
+          <div>
+              <h6 class="font-display text-xs text-text-primary uppercase tracking-[0.2em] mb-6">Kontak</h6>
+              <p class="text-text-secondary font-body">+62 812 3456 7890<br>hello@cavesenja.com</p>
+          </div>
+      </div>
+      
+      <div class="max-w-6xl mx-auto px-6 mt-16 pt-8 border-t border-border/30 flex flex-col md:flex-row justify-between items-center gap-4">
+          <p class="font-display text-[10px] text-text-muted tracking-widest">
+              &copy; MMXXIV CAVE SENJA. ALL RIGHTS RESERVED.
+          </p>
+          <div class="flex space-x-6">
+              <a href="#" class="text-text-muted hover:text-accent transition-colors"><i class="fab fa-instagram"></i></a>
+              <a href="#" class="text-text-muted hover:text-accent transition-colors"><i class="fab fa-tiktok"></i></a>
+              <a href="#" class="text-text-muted hover:text-accent transition-colors"><i class="fab fa-facebook"></i></a>
+          </div>
+      </div>
+  </footer>
+
+  <div class="fab-container">
+      <div class="fab-btn fab-top" id="backToTop" onclick="backToTop()" aria-label="Back to Top">
+          <i class="fas fa-chevron-up"></i>
+      </div>
+
+      <a href="https://wa.me/6281234567890?text=Halo%20Admin,%20saya%20mau%20tanya%20menu" 
+         target="_blank" rel="noopener noreferrer"
+         class="fab-btn" 
+         style="color: #25D366; border-color: #25D366;"
+         aria-label="Chat WhatsApp">
+          <i class="fab fa-whatsapp text-2xl"></i>
+      </a>
+  </div>
+
+  <script>
+    // --- KONFIGURASI UMUM ---
+    const WA_NUMBER = "6281234567890"; 
+    const PLATFORM_LINKS = {
+      shopeefood: "https://shopee.co.id/",
+      grabfood: "https://food.grab.com/",
+      gofood: "https://gofood.co.id/",
+    };
+
+    // --- DATA MENU (Diupdate untuk Cave Senja) ---
+    // Kategori: minuman, makanan_ringan, makanan_berat
+    const MENU = [
+      // MINUMAN (Coffee & Non)
+      {id:"m1", name:"Cave Signature Latte", cat:"minuman", popular:100, price:35000, img:"https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=600&q=80", desc:"Espresso blend house dengan susu steam dan hint aren."},
+      {id:"m2", name:"Noir Americano", cat:"minuman", popular:90, price:28000, img:"https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80", desc:"Hitam pekat, body tebal, acidity rendah."},
+      {id:"m3", name:"Vanilla Twilight", cat:"minuman", popular:85, price:38000, img:"https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=600&q=80", desc:"Latte lembut dengan sirup vanilla premium."},
+      {id:"m4", name:"Artisan Matcha", cat:"minuman", popular:88, price:40000, img:"https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=600&q=80", desc:"Pure matcha Uji, susu segar, tekstur creamy."},
+      {id:"m5", name:"Royal Chocolate", cat:"minuman", popular:80, price:38000, img:"https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=600&q=80", desc:"Coklat Belgia panas/dingin yang rich."},
+      
+      // MAKANAN RINGAN (Snack/Pastry)
+      {id:"r1", name:"Almond Croissant", cat:"makanan_ringan", popular:95, price:32000, img:"https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80", desc:"Flaky pastry dengan isian almond paste manis."},
+      {id:"r2", name:"Truffle Fries", cat:"makanan_ringan", popular:85, price:35000, img:"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=600&q=80", desc:"Kentang goreng, minyak truffle, parmesan."},
+      {id:"r3", name:"Choco Walnut Cookie", cat:"makanan_ringan", popular:70, price:25000, img:"https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=600&q=80", desc:"Cookie tebal, soft-baked dengan potongan walnut."},
+      {id:"r4", name:"Cinnamon Roll", cat:"makanan_ringan", popular:75, price:28000, img:"https://images.unsplash.com/photo-1509365465985-25d11c17e812?auto=format&fit=crop&w=600&q=80", desc:"Roti gulung kayu manis dengan glaze cream cheese."},
+
+      // MAKANAN BERAT (Heavy Meal)
+      {id:"b1", name:"Truffle Carbonara", cat:"makanan_berat", popular:92, price:65000, img:"https://images.unsplash.com/photo-1626844131082-256783844137?auto=format&fit=crop&w=600&q=80", desc:"Spaghetti creamy, beef bacon, aroma truffle."},
+      {id:"b2", name:"Wagyu Rice Bowl", cat:"makanan_berat", popular:88, price:75000, img:"https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=600&q=80", desc:"Nasi hangat, irisan wagyu tender, telur onsen."},
+      {id:"b3", name:"Classic Burger", cat:"makanan_berat", popular:80, price:55000, img:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80", desc:"Bun brioche, patty juicy, keju cheddar, sayur segar."},
+      {id:"b4", name:"Aglio Olio", cat:"makanan_berat", popular:82, price:45000, img:"https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=600&q=80", desc:"Pasta simpel, bawang putih, cabai kering, udang."},
+    ];
+
+    const CAT_LABELS = { 
+      minuman: "Elixirs (Minuman)", 
+      makanan_ringan: "Light Bites (Snack)", 
+      makanan_berat: "Main Course (Berat)" 
+    };
+
+    // --- LOGIC HELPER ---
+    const rupiah = (n) => new Intl.NumberFormat("id-ID", { style:"currency", currency:"IDR", maximumFractionDigits:0 }).format(n);
+    let cart = {};
+
+    function addToCart(id, qty=1){
+      cart[id] = cart[id] || {id, qty:0};
+      cart[id].qty += qty;
+      syncUI();
+    }
+    
+    function getCartItems(){
+      return Object.values(cart).map(c => {
+        const item = MENU.find(m => m.id === c.id);
+        return item ? {...item, qty:c.qty} : null;
+      }).filter(Boolean);
+    }
+
+    function calcTotals(){
+      const items = getCartItems();
+      const sub = items.reduce((a,i) => a + (i.price*i.qty), 0);
+      const svc = Math.round(sub * 0.05);
+      const tax = Math.round(sub * 0.10);
+      return { sub, svc, tax, total: sub+svc+tax };
+    }
+
+    // --- RENDER MENU DENGAN SEKAT ---
+    const menuGrid = document.getElementById("menuGrid");
+    const searchInput = document.getElementById("searchInput");
+    const catSelect = document.getElementById("catSelect");
+    const sortSelect = document.getElementById("sortSelect");
+
+    function renderMenu(){
+      const q = searchInput.value.toLowerCase();
+      const cat = catSelect.value;
+      const sort = sortSelect.value;
+
+      // Filter Item Dasar
+      let items = MENU.filter(m => {
+        const matchCat = (cat === 'all') ? true : (m.cat === cat);
+        const matchQ = m.name.toLowerCase().includes(q) || m.desc.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      // Sorting
+      if(sort === 'low') items.sort((a,b) => a.price - b.price);
+      else if(sort === 'high') items.sort((a,b) => b.price - a.price);
+      else items.sort((a,b) => b.popular - a.popular);
+
+      if(items.length === 0){
+        menuGrid.innerHTML = `<div class="col-span-full text-center py-10 text-muted italic">Tidak ada menu yang cocok.</div>`;
+        return;
+      }
+
+      // LOGIKA SEKAT
+      const isGrouped = (cat === 'all' && q === '' && sort === 'popular');
+      
+      let html = "";
+      
+      if(isGrouped) {
+        // Tampilkan Minuman
+        html += generateSectionHtml(items.filter(i => i.cat === 'minuman'), "Minuman");
+        // Tampilkan Makanan Ringan
+        html += generateSectionHtml(items.filter(i => i.cat === 'makanan_ringan'), "Makanan Ringan");
+        // Tampilkan Makanan Berat
+        html += generateSectionHtml(items.filter(i => i.cat === 'makanan_berat'), "Makanan Berat");
+      } else {
+        // Tampilkan Flat Grid
+        html = items.map(item => createCardHtml(item)).join("");
+      }
+
+      menuGrid.innerHTML = html;
+      attachCardEvents();
+    }
+
+    function generateSectionHtml(groupItems, title){
+      if(groupItems.length === 0) return "";
+      let html = `<h3 class="category-separator">${title}</h3>`;
+      html += groupItems.map(item => createCardHtml(item)).join("");
+      return html;
+    }
+
+    function createCardHtml(m){
+      return `
+        <article class="menu-card card" data-id="${m.id}">
+          <div class="relative overflow-hidden">
+            <img class="menu-img" src="${m.img}" alt="${m.name}" loading="lazy"/>
+            <div class="absolute top-2 right-2 bg-bg text-accent text-[10px] px-2 py-1 font-display tracking-widest border border-accent uppercase">
+              ${m.cat.replace('_',' ')}
+            </div>
+          </div>
+          <div class="menu-body">
+            <div class="flex justify-between items-start">
+              <h4 class="menu-name text-text-primary">${m.name}</h4>
+            </div>
+            <p class="menu-desc">${m.desc}</p>
+            <div class="mt-auto flex justify-between items-center pt-4 border-t border-border/50">
+              <span class="menu-price">${rupiah(m.price)}</span>
+              <button class="btn btn-primary btn-sm" data-action="order">
+                Pesan
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function attachCardEvents(){
+      document.querySelectorAll("[data-action='order']").forEach(btn => {
+        btn.addEventListener("click", e => {
+          const id = e.target.closest(".menu-card").dataset.id;
+          addToCart(id);
+          openPlatformModal(); // Langsung tawarkan metode pesan
+        });
+      });
+    }
+
+    // --- EVENT LISTENERS FILTER ---
+    searchInput.addEventListener("input", renderMenu);
+    catSelect.addEventListener("change", renderMenu);
+    sortSelect.addEventListener("change", renderMenu);
+    document.getElementById("clearFilter").addEventListener("click", () => {
+      searchInput.value=""; catSelect.value="all"; sortSelect.value="popular"; renderMenu();
+    });
+
+    // --- MODAL LOGIC (Simplified from Source) ---
+    const pfModal = document.getElementById("platformModal");
+    const pfBack = document.getElementById("platformBackdrop");
+    const mainModal = document.getElementById("modal");
+    const mainBack = document.getElementById("modalBackdrop");
+
+    function openPlatformModal(){ 
+      pfModal.classList.add("open"); pfBack.classList.add("open"); 
+    }
+    function closePlatformModal(){ 
+      pfModal.classList.remove("open"); pfBack.classList.remove("open"); 
+    }
+    
+    function openMainModal(){ 
+      renderCart(); renderInvoice();
+      mainModal.classList.add("open"); mainBack.classList.add("open"); 
+    }
+    function closeMainModal(){ 
+      mainModal.classList.remove("open"); mainBack.classList.remove("open"); 
+    }
+
+    document.getElementById("closePlatform").onclick = closePlatformModal;
+    pfBack.onclick = closePlatformModal;
+    document.getElementById("closeModal").onclick = closeMainModal;
+    mainBack.onclick = closeMainModal;
+
+    document.getElementById("navCheckout").onclick = (e) => {
+      e.preventDefault();
+      if(getCartItems().length === 0) alert("Keranjang kosong.");
+      else openPlatformModal();
+    };
+
+    document.getElementById("pfOTS").onclick = () => {
+      closePlatformModal();
+      openMainModal();
+    };
+
+    // Link Ojol
+    document.getElementById("pfShopee").href = PLATFORM_LINKS.shopeefood;
+    document.getElementById("pfGrab").href = PLATFORM_LINKS.grabfood;
+    document.getElementById("pfGojek").href = PLATFORM_LINKS.gofood;
+
+    // --- CART & INVOICE RENDER ---
+    const cartList = document.getElementById("cartList");
+    const invoicePreview = document.getElementById("invoicePreview");
+
+    function renderCart(){
+      const items = getCartItems();
+      if(items.length===0) {
+        cartList.innerHTML = `<div class="text-sm text-muted">Kosong.</div>`; 
+        return;
+      }
+      cartList.innerHTML = items.map(i => `
+        <div class="flex justify-between items-center bg-black/20 p-2 rounded">
+          <div class="text-sm">
+            <div class="font-bold text-cream">${i.name}</div>
+            <div class="text-muted text-xs">${rupiah(i.price)} x ${i.qty}</div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button class="iconbtn w-6 h-6 text-xs" onclick="updateQty('${i.id}',-1)">-</button>
+            <span class="text-sm font-mono w-4 text-center">${i.qty}</span>
+            <button class="iconbtn w-6 h-6 text-xs" onclick="updateQty('${i.id}',1)">+</button>
+          </div>
+        </div>
+      `).join("");
+      
+      const t = calcTotals();
+      document.getElementById("sumSubtotal").innerText = rupiah(t.sub);
+      document.getElementById("sumService").innerText = rupiah(t.svc);
+      document.getElementById("sumTax").innerText = rupiah(t.tax);
+      document.getElementById("sumGrand").innerText = rupiah(t.total);
+    }
+
+    window.updateQty = (id, delta) => {
+      if(cart[id]) cart[id].qty += delta;
+      if(cart[id].qty <= 0) delete cart[id];
+      syncUI();
+    };
+
+    document.getElementById("clearCart").onclick = () => {
+      if(confirm("Hapus semua?")) { cart={}; syncUI(); closeMainModal(); }
+    };
+
+    // --- NOTA LOGIC ---
+    function renderInvoice(){
+      const items = getCartItems();
+      const t = calcTotals();
+      const name = document.getElementById("custName").value || "-";
+      const pay = document.querySelector('input[name="pay"]:checked').value.toUpperCase();
+      const fulfil = document.getElementById("fulfillment").value;
+      
+      let txt = `CAVE SENJA - ORDER\n`;
+      txt += `Date: ${new Date().toLocaleString('id-ID')}\n`;
+      txt += `Name: ${name}\n`;
+      txt += `Type: ${fulfil.toUpperCase()} | Pay: ${pay}\n`;
+      txt += `------------------------\n`;
+      items.forEach(i => {
+        txt += `${i.name} x${i.qty} = ${rupiah(i.price*i.qty)}\n`;
+      });
+      txt += `------------------------\n`;
+      txt += `TOTAL: ${rupiah(t.total)}\n`;
+      
+      invoicePreview.innerText = txt;
+    }
+
+    // Update UI Wrapper
+    function syncUI(){
+      const count = getCartItems().reduce((a,b)=>a+b.qty,0);
+      const badge = document.getElementById("cartBadge");
+      const badgeMobile = document.getElementById("cartBadgeMobile");
+      
+      badge.innerText = count;
+      badge.style.display = count > 0 ? "grid" : "none";
+      
+      badgeMobile.innerText = count;
+      badgeMobile.style.display = count > 0 ? "grid" : "none";
+      
+      if(mainModal.classList.contains("open")) { renderCart(); renderInvoice(); }
+    }
+
+    // Listeners Form
+    ['custName', 'fulfillment', 'pickupTime', 'custAddress', 'notes'].forEach(id => {
+      document.getElementById(id).addEventListener('input', renderInvoice);
+    });
+    document.querySelectorAll('input[name="pay"]').forEach(r => r.addEventListener('change', () => {
+      renderInvoice();
+      const info = document.getElementById("payInfo");
+      if(r.value==='bri') info.innerText = "BRI: 1234-5678-9000 (Cave Senja)";
+      if(r.value==='bca') info.innerText = "BCA: 098-765-4321 (Cave Senja)";
+      if(r.value==='qris') info.innerText = "Tunjukkan QRIS di kasir.";
+      if(r.value==='cash') info.innerText = "Bayar tunai di meja/kasir.";
+    }));
+    
+    document.getElementById("fulfillment").addEventListener("change", (e)=>{
+        document.getElementById("addrField").style.display = e.target.value === 'delivery' ? 'flex' : 'none';
+    });
+
+    document.getElementById("copyInvoice").onclick = () => {
+      navigator.clipboard.writeText(invoicePreview.innerText);
+      alert("Nota tersalin! Silakan paste di WhatsApp.");
+    };
+
+    // FIXED: WhatsApp Logic & Validation
+    document.getElementById("submitOrder").onclick = () => {
+       const name = document.getElementById("custName").value;
+       if(!name) { 
+           alert("Mohon isi nama Anda terlebih dahulu."); 
+           return; 
+       }
+       
+       const txt = encodeURIComponent(invoicePreview.innerText);
+       const waLink = `https://wa.me/${WA_NUMBER}?text=${txt}`;
+       
+       window.open(waLink, '_blank');
+    };
+
+    // Scroll to Top & Navbar Logic
+    const topBtn = document.getElementById("backToTop");
+    window.addEventListener('scroll', () => {
+        const navbar = document.querySelector('nav');
+        
+        // Show/Hide ToTop
+        if(window.scrollY > 300) {
+            topBtn.classList.add("show");
+        } else {
+            topBtn.classList.remove("show");
+        }
+
+        // Navbar Sync Logic
+        if (window.scrollY > 50) {
+            navbar.classList.add('bg-bg', 'shadow-lg');
+            navbar.classList.remove('bg-bg/95');
+        } else {
+            navbar.classList.remove('bg-bg', 'shadow-lg');
+            navbar.classList.add('bg-bg/95');
+        }
+    });
+
+    function backToTop() {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Mobile Menu Toggle
+    function toggleMenu() {
+        const menu = document.getElementById('mobile-menu');
+        menu.classList.toggle('hidden');
+    }
+
+    // Initialize
+    renderMenu();
+  </script>
+</body>
+</html>

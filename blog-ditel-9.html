@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Sejarah Mesin Espresso: Dari Era Uap Hingga Revolusi Piston | Cave Senja</title>
+    <meta name="description" content="Jelajahi sejarah mesin espresso dari paten Angelo Moriondo, revolusi tuas Gaggia, hingga Faema E61. Kisah evolusi teknologi di balik secangkir kopi sempurna.">
+    <meta name="keywords" content="sejarah mesin espresso, angelo moriondo, achille gaggia, faema e61, sejarah kopi, mesin espresso pertama">
+    <meta name="author" content="Cave Senja Scholar">
+    <meta name="robots" content="index, follow">
+    
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Sejarah Mesin Espresso: Revolusi Uap Menuju Presisi">
+    <meta property="og:description" content="Bagaimana tekanan mengubah rasa kopi selamanya. Simak sejarah lengkap mesin espresso.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=1200&q=80">
+    <meta property="og:url" content="https://cavesenja.com/blog/sejarah-mesin-espresso.html">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bg: { DEFAULT: '#1C1714', alt: '#251E19', paper: '#E8DFD4' },
+                        text: { primary: '#E8DFD4', secondary: '#9C8B7A', muted: '#3D332B', dark: '#1C1714' },
+                        accent: { DEFAULT: '#C9A962', light: '#D4B872', dark: '#B8953F', crimson: '#8B2635' },
+                        border: { DEFAULT: '#4A3F35' }
+                    },
+                    fontFamily: {
+                        heading: ['"Cormorant Garamond"', 'serif'],
+                        body: ['"Crimson Pro"', 'serif'],
+                        display: ['"Cinzel"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles untuk Kebutuhan Artikel */
+        .arch-top { border-radius: 40% 40% 0 0 / 20% 20% 0 0; }
+        .toc-active { color: #C9A962; border-left-color: #C9A962; }
+        
+        /* Floating Button Styles */
+        .fab-container { position: fixed; bottom: 30px; right: 30px; z-index: 9999; display: flex; flex-direction: column; gap: 15px; }
+        .fab-btn { width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #1C1714; border: 1px solid #C9A962; box-shadow: 0 4px 12px rgba(0,0,0,0.5); cursor: pointer; transition: all 0.3s; color: #C9A962; }
+        .fab-btn:hover { background: #C9A962; color: #1C1714; transform: scale(1.1); }
+        .fab-top { opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+        .fab-top.show { opacity: 1; pointer-events: auto; }
+        
+        /* Smooth Scroll Padding for Header */
+        html { scroll-padding-top: 100px; }
+    </style>
+</head>
+<body class="bg-bg text-text-primary font-body antialiased selection:bg-accent selection:text-bg-alt">
+
+    <nav id="navbar" class="fixed w-full z-40 transition-all duration-300 bg-bg/95 backdrop-blur-sm border-b border-border">
+        <div class="container mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="/" class="font-display text-2xl tracking-widest text-accent hover:text-accent-light transition-colors">
+                CAVE SENJA
+            </a>
+            <div class="hidden md:flex space-x-8">
+                <a href="#" class="font-display text-xs tracking-widest hover:text-accent transition-colors">Jurnal</a>
+                <a href="#" class="font-display text-xs tracking-widest hover:text-accent transition-colors">Katalog</a>
+                <a href="#" class="font-display text-xs tracking-widest hover:text-accent transition-colors">Filosofi</a>
+            </div>
+            <button onclick="toggleMenu()" class="md:hidden text-accent text-xl">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-bg-alt border-t border-border p-6 absolute w-full shadow-xl">
+            <div class="flex flex-col space-y-4">
+                <a href="#" class="font-display text-sm tracking-widest hover:text-accent">Jurnal</a>
+                <a href="#" class="font-display text-sm tracking-widest hover:text-accent">Katalog</a>
+                <a href="#" class="font-display text-sm tracking-widest hover:text-accent">Filosofi</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container mx-auto px-6 pt-32 pb-24">
+        
+        <header class="text-center max-w-4xl mx-auto mb-16">
+            <span class="font-display text-accent text-xs tracking-[0.3em] uppercase mb-4 block">Sejarah & Teknologi</span>
+            <h1 class="font-heading text-4xl md:text-5xl lg:text-6xl text-text-primary mb-8 leading-tight">
+                Sejarah Mesin Espresso: <br><span class="italic text-text-secondary">Revolusi Uap Menuju Presisi</span>
+            </h1>
+            
+            <div class="flex items-center justify-center gap-4 mb-8">
+                <img src="https://ui-avatars.com/api/?name=Cave+Senja&background=C9A962&color=1C1714" alt="Penulis" class="w-10 h-10 rounded-full border border-accent">
+                <div class="text-left">
+                    <p class="font-display text-[10px] tracking-widest text-accent">DITULIS OLEH</p>
+                    <p class="font-heading text-lg text-text-primary">Cave Senja Scholar</p>
+                </div>
+                <div class="h-8 w-px bg-border mx-2"></div>
+                <div class="text-left">
+                    <p class="font-display text-[10px] tracking-widest text-text-secondary">TANGGAL</p>
+                    <p class="font-heading text-lg text-text-primary">12 Okt 2024</p>
+                </div>
+            </div>
+
+            <figure class="relative group mx-auto w-full">
+                <div class="overflow-hidden arch-top border border-border shadow-2xl bg-bg-alt">
+                    <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=1200&q=80" 
+                         alt="Mesin Espresso Klasik Kuningan" 
+                         class="w-full h-[400px] md:h-[500px] object-cover transition-transform duration-700 hover:scale-105">
+                </div>
+                <figcaption class="mt-4 font-body italic text-text-secondary text-sm">
+                    Gambar 1: Estetika mesin espresso klasik yang memadukan mekanika kuningan dan tekanan uap.
+                </figcaption>
+            </figure>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 max-w-7xl mx-auto">
+            
+            <aside class="hidden lg:block lg:col-span-3">
+                <div class="sticky top-32 p-6 border border-border rounded bg-bg-alt/30">
+                    <h3 class="font-display text-accent text-xs tracking-widest mb-4 border-b border-border pb-2">DAFTAR ISI</h3>
+                    <nav id="toc-desktop" class="space-y-2 font-body text-sm text-text-secondary">
+                        </nav>
+                </div>
+            </aside>
+
+            <article class="lg:col-span-6 space-y-8 font-body text-lg leading-relaxed text-text-primary/90">
+                
+                <p>
+                    <span class="float-left font-display text-7xl leading-[0.8] mr-4 text-accent">E</span>spresso bukan sekadar metode penyeduhan kopi; ia adalah sebuah keajaiban kimiawi dalam cangkir kecil. Di balik crema keemasan yang melapisi permukaannya, tersimpan sejarah panjang inovasi mekanik, ambisi manusia untuk menaklukkan waktu, dan pencarian tanpa henti akan ekstraksi rasa yang sempurna.
+                </p>
+
+                <div class="my-8 p-6 border-l-2 border-accent bg-bg-alt/20 rounded-r">
+                    <span class="font-display text-[10px] text-accent tracking-widest uppercase mb-2 block">Baca Juga Artikel Terkait</span>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-accent transition-colors font-heading text-xl">➢ Filosofi Manual Brew: Ritual Meditasi</a></li>
+                        <li><a href="#" class="hover:text-accent transition-colors font-heading text-xl">➢ Perbedaan Mendasar Arabica dan Robusta</a></li>
+                    </ul>
+                </div>
+
+                <h2 id="era-uap" class="font-heading text-3xl md:text-4xl text-text-primary mt-8 mb-4">Era Uap: Kelahiran Sang Pionir (1884)</h2>
+                <p>
+                    Segalanya bermula di Turin, Italia, pada tahun 1884. Angelo Moriondo mematenkan mesin kopi instan pertama yang menggunakan uap dan air. Tujuannya sederhana: melayani pelanggan yang terburu-buru mengejar kereta dengan lebih cepat.
+                </p>
+                <figure class="my-8">
+                    <img src="https://images.unsplash.com/photo-1570591756288-75c13b3c662c?auto=format&fit=crop&w=800&q=80" 
+                         alt="Sketsa Paten Mesin Kopi Klasik" 
+                         class="w-full h-auto rounded border border-border">
+                    <figcaption class="text-center mt-2 text-xs italic text-text-secondary">Ilustrasi mekanisme tuas pada mesin kopi era awal abad ke-20.</figcaption>
+                </figure>
+
+                <h2 id="revolusi-gaggia" class="font-heading text-3xl md:text-4xl text-text-primary mt-8 mb-4">Revolusi Piston: Lahirnya Crema (1948)</h2>
+                
+                <blockquote class="p-6 my-8 border-l-4 border-accent bg-bg-alt/50 italic text-xl font-heading text-text-primary">
+                    "Tanpa tekanan, tidak ada crema. Tanpa crema, itu hanyalah kopi hitam biasa. Gaggia mengubah segalanya."
+                </blockquote>
+
+                <p>
+                    Titik balik sesungguhnya terjadi pasca Perang Dunia II. Achille Gaggia menemukan sistem piston yang dioperasikan dengan tuas (lever). Penemuan ini revolusioner karena memungkinkan tekanan air meningkat hingga 8-10 bar, jauh di atas mesin uap sebelumnya.
+                </p>
+
+                <div class="my-8 rounded border border-accent overflow-hidden relative group">
+                    <div class="absolute top-2 left-2 bg-accent text-bg font-display text-[10px] px-2 py-1 tracking-widest z-10">VISUALISASI</div>
+                    <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMzQ1NjY3ODkwMTIzNDU2Nzg5MDEyMzQ1Njc4OTAxMjM0NTY3OCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3o7bu3XilJ5BOiSGic/giphy.gif" 
+                         alt="Proses Ekstraksi Espresso Perfect Shot GIF" 
+                         class="w-full h-auto object-cover opacity-90 hover:opacity-100 transition-opacity">
+                    <p class="p-2 text-xs text-center bg-bg-alt text-text-secondary italic">Momen magis ketika tekanan 9 bar menghasilkan 'Mouse Tail' ekstraksi.</p>
+                </div>
+
+                <h2 id="era-modern" class="font-heading text-3xl md:text-4xl text-text-primary mt-8 mb-4">Era Faema E61: Standar Modern</h2>
+                <p>
+                    Pada tahun 1961, Faema meluncurkan model E61. Ini adalah mesin pertama yang menggunakan pompa volumetrik untuk mendorong air, bukan tenaga manual barista. Desain head group E61 masih menjadi standar industri hingga hari ini karena kemampuan stabilitas suhunya.
+                </p>
+
+                <hr class="border-border my-12 opacity-50">
+
+                <section class="bg-bg-alt/20 border border-border rounded p-6">
+                    <h3 class="font-display text-xl text-accent mb-6">Pertanyaan Populer (FAQ)</h3>
+                    <div class="space-y-4">
+                        <details class="group bg-bg p-4 rounded border border-border/50">
+                            <summary class="flex justify-between items-center cursor-pointer list-none font-heading text-lg text-text-primary">
+                                Apa bedanya Espresso dan Kopi Biasa?
+                                <span class="transition group-open:rotate-180 text-accent"><i class="fas fa-chevron-down"></i></span>
+                            </summary>
+                            <p class="text-text-secondary mt-4 text-sm leading-relaxed">
+                                Espresso diekstrak menggunakan tekanan tinggi (9 bar) dalam waktu singkat, menghasilkan rasa yang intens, kental, dan memiliki crema. Kopi biasa (manual brew) mengandalkan gravitasi.
+                            </p>
+                        </details>
+                        <details class="group bg-bg p-4 rounded border border-border/50">
+                            <summary class="flex justify-between items-center cursor-pointer list-none font-heading text-lg text-text-primary">
+                                Siapa penemu mesin espresso pertama?
+                                <span class="transition group-open:rotate-180 text-accent"><i class="fas fa-chevron-down"></i></span>
+                            </summary>
+                            <p class="text-text-secondary mt-4 text-sm leading-relaxed">
+                                Angelo Moriondo mematenkan mesin kopi berbasis uap pertama pada 1884, namun Achille Gaggia yang menyempurnakannya menjadi espresso modern dengan crema pada 1948.
+                            </p>
+                        </details>
+                    </div>
+                </section>
+
+                <div class="mt-12 bg-bg-alt border border-border p-8 rounded text-center">
+                    <h3 class="font-heading text-2xl text-text-primary mb-2">Kesimpulan</h3>
+                    <p class="text-text-secondary italic">
+                        "Sejarah mesin espresso adalah bukti bahwa perfeksionisme manusia tidak mengenal batas. Dari uap yang meledak-ledak hingga presisi digital, tujuannya tetap satu: secangkir kenikmatan abadi."
+                    </p>
+                </div>
+
+                <div class="flex flex-col items-center gap-4 mt-12 pt-8 border-t border-border">
+                    <span class="font-display text-xs tracking-widest text-text-muted">BAGIKAN ARTIKEL INI</span>
+                    <div class="flex gap-4">
+                        <a href="https://wa.me/?text=Baca%20sejarah%20mesin%20espresso%20di%20Cave%20Senja" target="_blank" class="w-10 h-10 rounded-full border border-border flex items-center justify-center text-accent hover:bg-accent hover:text-bg transition-colors" title="Share ke WhatsApp">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full border border-border flex items-center justify-center text-accent hover:bg-accent hover:text-bg transition-colors" title="Share ke Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full border border-border flex items-center justify-center text-accent hover:bg-accent hover:text-bg transition-colors" title="Share ke Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </article>
+
+            <aside class="lg:col-span-3 space-y-8">
+                <div class="bg-bg-alt border border-border p-6 rounded text-center relative mt-8 lg:mt-0 sticky top-32">
+                    <div class="w-20 h-20 mx-auto rounded-full border-2 border-accent p-1 mb-4">
+                        <img src="https://ui-avatars.com/api/?name=Cave+Senja&background=C9A962&color=1C1714" alt="Author" class="w-full h-full rounded-full object-cover">
+                    </div>
+                    <h4 class="font-display text-accent text-xs tracking-widest mb-1">PENULIS</h4>
+                    <h3 class="font-heading text-xl text-text-primary mb-2">Cave Senja Scholar</h3>
+                    <p class="text-text-secondary text-xs leading-relaxed mb-4">
+                        Peneliti kopi artisan dan pengamat budaya seduh. Menulis untuk mengabadikan setiap aroma yang lewat.
+                    </p>
+                    <button class="w-full py-2 border border-accent text-accent text-xs font-display tracking-widest hover:bg-accent hover:text-bg transition-colors uppercase">
+                        Lihat Profil
+                    </button>
+                    
+                    <div class="mt-8 pt-8 border-t border-border lg:hidden text-left">
+                        <h4 class="font-display text-accent text-xs tracking-widest mb-4">DAFTAR ISI</h4>
+                        <nav id="toc-mobile" class="space-y-2 font-body text-sm text-text-secondary"></nav>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <section class="bg-bg-alt border-t border-border py-16">
+        <div class="container mx-auto px-6 max-w-7xl">
+            <h2 class="font-heading text-3xl text-text-primary mb-8 text-center">Jurnal Terkait</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <article class="group bg-bg border border-border p-4 rounded hover:border-accent transition-colors">
+                    <div class="overflow-hidden h-48 mb-4 rounded bg-gray-800">
+                        <img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=600&q=80" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Manual Brew">
+                    </div>
+                    <h3 class="font-heading text-xl text-text-primary mb-2 line-clamp-2 group-hover:text-accent">Filosofi Manual Brew</h3>
+                    <p class="text-text-secondary text-sm mb-4 line-clamp-3">Menyeduh kopi bukan sekadar rutinitas, melainkan ritual meditasi yang membutuhkan kesabaran.</p>
+                    <a href="#" class="inline-block py-2 px-4 border border-accent text-accent text-xs font-display tracking-widest hover:bg-accent hover:text-bg transition-colors uppercase w-full text-center">
+                        Baca Selengkapnya
+                    </a>
+                </article>
+
+                <article class="group bg-bg border border-border p-4 rounded hover:border-accent transition-colors">
+                    <div class="overflow-hidden h-48 mb-4 rounded bg-gray-800">
+                        <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=600&q=80" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Cupping Coffee">
+                    </div>
+                    <h3 class="font-heading text-xl text-text-primary mb-2 line-clamp-2 group-hover:text-accent">Kamus Rasa: Acidity vs Bitterness</h3>
+                    <p class="text-text-secondary text-sm mb-4 line-clamp-3">Membedakan keasaman buah yang menyegarkan dengan pahit yang mengganggu dalam sesi cupping.</p>
+                    <a href="#" class="inline-block py-2 px-4 border border-accent text-accent text-xs font-display tracking-widest hover:bg-accent hover:text-bg transition-colors uppercase w-full text-center">
+                        Baca Selengkapnya
+                    </a>
+                </article>
+
+                <article class="group bg-bg border border-border p-4 rounded hover:border-accent transition-colors">
+                    <div class="overflow-hidden h-48 mb-4 rounded bg-gray-800">
+                        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Coffee Space">
+                    </div>
+                    <h3 class="font-heading text-xl text-text-primary mb-2 line-clamp-2 group-hover:text-accent">Ruang & Kontemplasi</h3>
+                    <p class="text-text-secondary text-sm mb-4 line-clamp-3">Bagaimana tata ruang kedai kopi mempengaruhi aliran pikiran dan kreativitas para pengunjungnya.</p>
+                    <a href="#" class="inline-block py-2 px-4 border border-accent text-accent text-xs font-display tracking-widest hover:bg-accent hover:text-bg transition-colors uppercase w-full text-center">
+                        Baca Selengkapnya
+                    </a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-bg border-t border-border pt-16 pb-8">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="font-display text-3xl text-text-primary mb-6 tracking-widest">CAVE SENJA</h2>
+            <div class="flex justify-center space-x-6 mb-8">
+                <a href="#" class="text-text-secondary hover:text-accent transition-colors"><i class="fab fa-instagram text-xl"></i></a>
+                <a href="#" class="text-text-secondary hover:text-accent transition-colors"><i class="fab fa-tiktok text-xl"></i></a>
+                <a href="#" class="text-text-secondary hover:text-accent transition-colors"><i class="fab fa-spotify text-xl"></i></a>
+            </div>
+            <p class="font-body text-text-secondary text-sm mb-8">
+                Jl. Senopati No. 45, Jakarta Selatan<br>
+                Est. 2024 • The Scholar's Coffee Archive
+            </p>
+            <div class="text-[10px] font-display text-text-muted tracking-widest uppercase">
+                &copy; 2024 Cave Senja. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <div class="fab-container">
+        <button onclick="backToTop()" id="backToTop" class="fab-btn fab-top" title="Kembali ke Atas">
+            <i class="fas fa-arrow-up"></i>
+        </button>
+        <a href="https://wa.me/6281234567890" target="_blank" class="fab-btn" title="Hubungi via WA">
+            <i class="fab fa-whatsapp text-2xl"></i>
+        </a>
+    </div>
+
+    <script>
+        // --- 1. TOC Generator Otomatis ---
+        document.addEventListener("DOMContentLoaded", function() {
+            const content = document.querySelector('article');
+            const headings = content.querySelectorAll('h2, h3');
+            const tocDesktop = document.getElementById('toc-desktop');
+            const tocMobile = document.getElementById('toc-mobile');
+
+            if (headings.length > 0) {
+                headings.forEach((heading, index) => {
+                    // Set ID jika belum ada
+                    if (!heading.id) {
+                        heading.id = `section-${index}`;
+                    }
+
+                    // Tentukan indentasi untuk H3
+                    const isH3 = heading.tagName === 'H3';
+                    const indentClass = isH3 ? 'pl-6 text-xs opacity-70' : 'font-medium pl-2';
+                    const hoverClass = 'block hover:text-accent transition-colors border-l-2 border-transparent hover:border-accent py-1';
+                    
+                    // Buat Link HTML
+                    const linkHTML = `
+                        <a href="#${heading.id}" class="${hoverClass} ${indentClass}">
+                             ${heading.innerText}
+                        </a>
+                    `;
+
+                    tocDesktop.innerHTML += linkHTML;
+                    if(tocMobile) tocMobile.innerHTML += linkHTML;
+                });
+            } else {
+                tocDesktop.innerHTML = "<p class='text-xs italic'>Tidak ada sub-judul.</p>";
+            }
+        });
+
+        // --- 2. Mobile Menu Toggle (Sama seperti Blog.html) ---
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // --- 3. Back to Top Logic (Sama seperti Blog.html) ---
+        const topBtn = document.getElementById("backToTop");
+        window.addEventListener("scroll", () => {
+            if (window.scrollY > 300) {
+                topBtn.classList.add("show");
+            } else {
+                topBtn.classList.remove("show");
+            }
+        });
+
+        function backToTop() {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+    </script>
+</body>
+</html>

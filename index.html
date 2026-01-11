@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cave Senja | The Scholar's Archive</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        // Palet Warna: Dark Academia
+                        bg: {
+                            DEFAULT: '#1C1714', // Deep Mahogany (Kayu Gelap)
+                            alt: '#251E19',     // Aged Oak
+                            paper: '#E8DFD4',   // Antique Parchment (Kertas Tua)
+                        },
+                        text: {
+                            primary: '#E8DFD4', // Parchment
+                            secondary: '#9C8B7A', // Faded Ink
+                            muted: '#3D332B',   // Worn Leather
+                            dark: '#1C1714'
+                        },
+                        accent: {
+                            DEFAULT: '#C9A962', // Polished Brass (Kuningan)
+                            light: '#D4B872',
+                            dark: '#B8953F',
+                            crimson: '#8B2635', // Library Crimson
+                        },
+                        border: {
+                            DEFAULT: '#4A3F35', // Wood Grain
+                        }
+                    },
+                    fontFamily: {
+                        heading: ['"Cormorant Garamond"', 'serif'],
+                        body: ['"Crimson Pro"', 'serif'],
+                        display: ['"Cinzel"', 'serif'],
+                    },
+                    backgroundImage: {
+                        'brass-gradient': 'linear-gradient(180deg, #D4B872 0%, #C9A962 50%, #B8953F 100%)',
+                    },
+                    boxShadow: {
+                        'engraved': 'inset 0 1px 0 rgba(255,255,255,0.2), inset 0 -1px 0 rgba(0,0,0,0.2), 0 2px 8px rgba(0,0,0,0.3)',
+                        'glow': '0 4px 12px rgba(201,169,98,0.3)',
+                    },
+                    letterSpacing: {
+                        'widest-xl': '0.25em',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* 1. ATMOSPHERIC OVERLAYS (Efek Visual) */
+        .texture-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 50;
+            opacity: 0.04;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        .vignette-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 49;
+            background: radial-gradient(ellipse at center, transparent 0%, transparent 40%, rgba(28,23,20,0.7) 100%);
+        }
+
+        /* 2. CUSTOM SHAPES */
+        .arch-top {
+            border-radius: 40% 40% 0 0 / 20% 20% 0 0;
+        }
+        
+        /* 3. INTERACTIONS */
+        .sepia-effect {
+            filter: sepia(0.6) contrast(0.95) brightness(0.9);
+            transition: filter 700ms ease-out, transform 700ms ease-out;
+        }
+        
+        .card-hover:hover .sepia-effect {
+            filter: sepia(0) contrast(1) brightness(1);
+            transform: scale(1.05);
+        }
+
+        /* 4. TYPOGRAPHY EXTRAS */
+        .drop-cap::first-letter {
+            float: left;
+            font-family: 'Cinzel', serif;
+            font-size: 4.5rem;
+            line-height: 0.8;
+            margin-right: 0.75rem;
+            margin-top: 0.25rem;
+            color: #C9A962;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        /* 5. DECORATION */
+        .ornate-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent 0%, #4A3F35 20%, #C9A962 50%, #4A3F35 80%, transparent 100%);
+            position: relative;
+            margin: 3rem 0;
+        }
+        .ornate-divider::after {
+            content: "✶";
+            position: absolute;
+            left: 50%; top: 50%;
+            transform: translate(-50%, -50%);
+            color: #C9A962;
+            background-color: #1C1714;
+            padding: 0 10px;
+            font-family: serif;
+        }
+
+        .corner-flourish {
+            position: absolute;
+            width: 20px; height: 20px;
+            border: 1px solid #C9A962;
+            transition: all 0.3s ease;
+            opacity: 0.6;
+        }
+        .flourish-tl { top: 1rem; left: 1rem; border-right: none; border-bottom: none; }
+        .flourish-tr { top: 1rem; right: 1rem; border-left: none; border-bottom: none; }
+        .flourish-bl { bottom: 1rem; left: 1rem; border-right: none; border-top: none; }
+        .flourish-br { bottom: 1rem; right: 1rem; border-left: none; border-top: none; }
+
+        .card-hover:hover .corner-flourish {
+            width: 30px; height: 30px;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="font-body text-text-primary bg-bg antialiased overflow-x-hidden">
+
+    <div class="texture-overlay"></div>
+    <div class="vignette-overlay"></div>
+
+    <nav class="fixed w-full z-40 bg-bg/95 backdrop-blur-sm border-b border-border shadow-lg transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="flex items-center justify-between h-24">
+                <div class="flex-shrink-0 flex items-center gap-3 group cursor-pointer">
+                    <div class="w-10 h-10 rounded-full border border-accent flex items-center justify-center bg-bg-alt group-hover:bg-accent/10 transition-colors">
+                        <i class="fas fa-feather-alt text-accent"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-display text-xl tracking-widest-xl text-accent uppercase">Cave Senja</h1>
+                        <p class="font-heading text-xs text-text-secondary tracking-widest uppercase">Est. MMXXIV</p>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-12">
+                  <a href="index.html" class="font-display text-xs tracking-widest text-accent border-b border-accent transition-colors uppercase">Beranda</a>
+                  <a href="tentang-kami.html" class="font-display text-xs tracking-widest hover:text-accent transition-colors uppercase">Tentang</a>
+                  <a href="menu.html" class="font-display text-xs tracking-widest hover:text-accent transition-colors uppercase">Menu</a>
+                  <a href="blog.html" class="font-display text-xs tracking-widest hover:text-accent transition-colors uppercase">Blog</a>
+                  <a href="galeri.html" class="font-display text-xs tracking-widest hover:text-accent transition-colors uppercase">Gallery</a>
+                  
+                </div>
+
+                <button onclick="toggleMenu()" class="md:hidden text-accent text-xl cursor-pointer hover:text-white transition">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-bg-alt border-t border-border absolute w-full left-0">
+            <div class="px-6 py-4 space-y-4 text-center">
+              <a href="index.html" class="block font-display text-xs tracking-widest text-accent uppercase py-2">Beranda</a>
+              <a href="tentang-kami.html" class="block font-display text-xs tracking-widest hover:text-accent uppercase py-2">Tentang</a>
+              <a href="menu.html" class="block font-display text-xs tracking-widest hover:text-accent uppercase py-2">Menu</a>
+              <a href="blog.html" class="block font-display text-xs tracking-widest hover:text-accent uppercase py-2">Blog</a>
+              <a href="galeri.html" class="block font-display text-xs tracking-widest hover:text-accent uppercase py-2">Gallery</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="relative z-10 pt-24">
+        
+        <section id="proclamation" class="min-h-screen flex items-center justify-center py-20 relative">
+            <div class="max-w-6xl mx-auto px-6 w-full">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+                    
+                    <div class="order-2 md:order-1 relative">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="h-[1px] w-12 bg-accent"></div>
+                            <span class="font-display text-xs text-accent tracking-[0.3em] uppercase">Volume I : The Beginning</span>
+                        </div>
+
+                        <h2 class="font-heading text-6xl md:text-7xl leading-[0.9] text-text-primary mb-8">
+                            Curated Elixirs for the <br>
+                            <span class="italic text-accent">Modern Scholar.</span>
+                        </h2>
+
+                        <p class="text-lg text-text-secondary leading-relaxed mb-10 max-w-lg drop-cap">
+                            Di sudut kota yang bising, kami membangun sebuah tempat perlindungan. Bukan sekadar kedai kopi, melainkan sebuah ruang kontemplasi di mana aroma biji kopi pilihan menyatu dengan keheningan yang menenangkan jiwa. Setiap cangkir adalah sebuah bab baru dalam hari Anda.
+                        </p>
+
+                        <div class="flex gap-6 items-center">
+                            <a href="#collection" class="px-10 py-4 bg-brass-gradient text-bg-alt font-display text-xs font-bold tracking-[0.2em] uppercase shadow-engraved hover:brightness-110 transition-all rounded-[2px]">
+                                Jelajahi Menu
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="order-1 md:order-2 relative flex justify-center">
+                        <div class="relative w-full max-w-md aspect-[3/4]">
+                            <div class="absolute inset-0 border border-accent/30 arch-top translate-x-3 translate-y-3"></div>
+                            
+                            <div class="absolute inset-0 arch-top overflow-hidden border border-border bg-bg-alt shadow-2xl">
+                                <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
+                                     alt="Coffee Aesthetic" 
+                                     class="w-full h-full object-cover sepia-effect hover:scale-105 transition-all duration-700">
+                            </div>
+                            
+                            <div class="absolute -top-4 -right-4 w-20 h-20 rounded-full bg-accent-crimson shadow-lg flex items-center justify-center border-4 border-bg-alt z-20">
+                                <div class="w-16 h-16 rounded-full border border-white/20 flex items-center justify-center">
+                                    <span class="font-display text-text-primary text-xs font-bold">EST<br>2024</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <div class="max-w-4xl mx-auto">
+            <div class="ornate-divider"></div>
+        </div>
+
+        <section id="about" class="py-20 relative bg-bg-alt/50">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                    <div class="relative group">
+                        <div class="absolute inset-0 border border-accent/20 translate-x-4 translate-y-4 transition-transform group-hover:translate-x-2 group-hover:translate-y-2"></div>
+                        <img src="https://images.unsplash.com/photo-1442512595367-f273b5260b46?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Interior" class="relative z-10 w-full h-auto sepia-effect shadow-2xl border border-border">
+                    </div>
+                    
+                    <div>
+                        <span class="font-display text-xs text-accent tracking-[0.3em] uppercase block mb-4">The Philosophy</span>
+                        <h2 class="font-heading text-5xl text-text-primary mb-6">Lebih Dari Sekedar Kopi</h2>
+                        <p class="font-body text-text-secondary text-lg leading-relaxed mb-6">
+                            Kami percaya bahwa kopi adalah jembatan komunikasi. Bermula dari garasi kecil, kini kami menghadirkan ruang hangat bagi para pencinta kopi, pekerja kreatif, dan sahabat yang ingin berbagi cerita.
+                        </p>
+                        <ul class="space-y-4 mt-8 font-display text-xs tracking-widest text-text-primary">
+                            <li class="flex items-center gap-4">
+                                <span class="h-[1px] w-8 bg-accent"></span> 100% ARABICA ORIGIN
+                            </li>
+                            <li class="flex items-center gap-4">
+                                <span class="h-[1px] w-8 bg-accent"></span> ARTISAN BREWING METHOD
+                            </li>
+                            <li class="flex items-center gap-4">
+                                <span class="h-[1px] w-8 bg-accent"></span> SERENE ATMOSPHERE
+                            </li>
+                        </ul>
+                        
+                        <div class="mt-8">
+                            <a href="tentang-kami.html" class="inline-block px-8 py-3 border border-accent text-accent hover:bg-accent hover:text-bg-alt transition-colors duration-300 font-display text-xs font-bold tracking-[0.2em] uppercase">
+                                Selengkapnya
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="collection" class="py-24 bg-bg relative">
+            <div class="max-w-6xl mx-auto px-6">
+                
+                <div class="text-center mb-20">
+                    <span class="font-display text-xs text-accent tracking-[0.3em] uppercase block mb-4">Volume II</span>
+                    <h3 class="font-heading text-5xl text-text-primary mb-6">The Collection</h3>
+                    <p class="font-body text-text-secondary italic max-w-2xl mx-auto">
+                        "Menu andalan yang dikurasi khusus untuk memanjakan lidah Anda."
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    
+                    <div class="group card-hover relative bg-bg-alt border border-border p-8 hover:border-accent/50 transition-colors duration-500">
+                        <div class="corner-flourish flourish-tl"></div>
+                        <div class="corner-flourish flourish-tr"></div>
+                        <div class="corner-flourish flourish-bl"></div>
+                        <div class="corner-flourish flourish-br"></div>
+
+                        <div class="relative z-10 text-center">
+                            <div class="w-full aspect-[4/3] mb-6 overflow-hidden border border-border">
+                                <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
+                                     class="w-full h-full object-cover sepia-effect" alt="Latte Art">
+                            </div>
+                            <h4 class="font-heading text-3xl text-text-primary mb-2">Signature Latte</h4>
+                            <div class="w-12 h-[1px] bg-accent mx-auto my-3"></div>
+                            <p class="text-text-secondary text-sm mb-4 font-body leading-relaxed">
+                                Espresso blend house kami dipadukan dengan susu segar yang dikukus sempurna.
+                            </p>
+                            <span class="font-display text-accent text-lg tracking-widest">IDR 35K</span>
+                        </div>
+                    </div>
+
+                    <div class="group card-hover relative bg-bg-alt border border-accent/40 p-8 hover:border-accent transition-colors duration-500 transform md:-translate-y-4 shadow-glow">
+                        <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-bg px-4 py-1 border border-accent">
+                            <span class="font-display text-[10px] text-accent tracking-[0.2em] uppercase">Chef's Choice</span>
+                        </div>
+                        
+                        <div class="corner-flourish flourish-tl border-accent"></div>
+                        <div class="corner-flourish flourish-tr border-accent"></div>
+                        <div class="corner-flourish flourish-bl border-accent"></div>
+                        <div class="corner-flourish flourish-br border-accent"></div>
+
+                        <div class="relative z-10 text-center">
+                            <div class="w-full aspect-[4/3] mb-6 overflow-hidden border border-accent/30">
+                                <img src="https://images.unsplash.com/photo-1626844131082-256783844137?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
+                                     class="w-full h-full object-cover sepia-effect" alt="Carbonara">
+                            </div>
+                            <h4 class="font-heading text-3xl text-text-primary mb-2">Truffle Carbonara</h4>
+                            <div class="w-12 h-[1px] bg-accent mx-auto my-3"></div>
+                            <p class="text-text-secondary text-sm mb-4 font-body leading-relaxed">
+                                Spaghetti creamy dengan saus carbonara autentik, daging asap, dan minyak truffle.
+                            </p>
+                            <span class="font-display text-accent text-lg tracking-widest">IDR 65K</span>
+                        </div>
+                    </div>
+
+                    <div class="group card-hover relative bg-bg-alt border border-border p-8 hover:border-accent/50 transition-colors duration-500">
+                        <div class="corner-flourish flourish-tl"></div>
+                        <div class="corner-flourish flourish-tr"></div>
+                        <div class="corner-flourish flourish-bl"></div>
+                        <div class="corner-flourish flourish-br"></div>
+
+                        <div class="relative z-10 text-center">
+                            <div class="w-full aspect-[4/3] mb-6 overflow-hidden border border-border">
+                                <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
+                                     class="w-full h-full object-cover sepia-effect" alt="Croissant">
+                            </div>
+                            <h4 class="font-heading text-3xl text-text-primary mb-2">Almond Croissant</h4>
+                            <div class="w-12 h-[1px] bg-accent mx-auto my-3"></div>
+                            <p class="text-text-secondary text-sm mb-4 font-body leading-relaxed">
+                                Pastry renyah berlapis mentega Prancis dengan isian pasta almond manis.
+                            </p>
+                            <span class="font-display text-accent text-lg tracking-widest">IDR 28K</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="text-center mt-12">
+                    <a href="menu.html" class="inline-block px-10 py-3 bg-brass-gradient text-bg-alt font-display text-xs font-bold tracking-[0.2em] uppercase shadow-engraved hover:brightness-110 transition-all rounded-[2px]">
+                        Lihat Menu Lengkap
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="gallery" class="py-20 bg-bg-alt relative border-t border-border">
+            <div class="max-w-7xl mx-auto px-6">
+                <h2 class="font-heading text-4xl text-center text-text-primary mb-12">Galeri Momen</h2>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 auto-rows-[200px]">
+                    <div class="col-span-2 row-span-2 relative group overflow-hidden border border-border">
+                        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Coffee Pour" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700 sepia-effect group-hover:filter-none">
+                        <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition duration-500 flex items-center justify-center">
+                            <span class="font-display text-accent tracking-widest uppercase">The Process</span>
+                        </div>
+                    </div>
+                    
+                    <div class="relative group overflow-hidden border border-border">
+                        <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Vibes" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700 sepia-effect group-hover:filter-none">
+                    </div>
+                    <div class="relative group overflow-hidden border border-border">
+                        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Beans" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700 sepia-effect group-hover:filter-none">
+                    </div>
+                    <div class="relative group overflow-hidden border border-border">
+                        <img src="https://images.unsplash.com/photo-1507133750069-bef72f3707a9?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Espresso" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700 sepia-effect group-hover:filter-none">
+                    </div>
+                    <div class="relative group overflow-hidden border border-border">
+                        <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Social" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700 sepia-effect group-hover:filter-none">
+                    </div>
+                </div>
+
+                <div class="text-center mt-10">
+                    <a href="galeri.html" class="inline-block px-8 py-3 border border-border text-text-primary hover:border-accent hover:text-accent transition-colors duration-300 font-display text-xs font-bold tracking-[0.2em] uppercase">
+                        Lihat Galeri Penuh
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="faq" class="py-24 bg-bg relative">
+            <div class="max-w-3xl mx-auto px-6">
+                <div class="text-center mb-12">
+                    <span class="font-display text-xs text-accent tracking-[0.3em] uppercase block mb-4">Informasi</span>
+                    <h2 class="font-heading text-4xl text-text-primary">Jam Operasional & Layanan</h2>
+                </div>
+                
+                <div class="space-y-4">
+                    <div class="border border-border bg-bg-alt hover:border-accent/50 transition-colors">
+                        <button class="w-full flex justify-between items-center p-6 text-left font-display text-sm tracking-wide text-text-primary" onclick="toggleAccordion(1)">
+                            <span>JAM BERAPA KEDAI MULAI BUKA?</span>
+                            <i id="icon-1" class="fas fa-plus text-accent text-xs transition-transform duration-300"></i>
+                        </button>
+                        <div id="content-1" class="hidden p-6 pt-0 text-text-secondary font-body border-t border-border/50">
+                            <ul class="mt-4 space-y-2">
+                                <li><span class="text-accent">Senin - Kamis:</span> 08:00 - 22:00</li>
+                                <li><span class="text-accent">Jumat - Sabtu:</span> 08:00 - 23:00</li>
+                                <li><span class="text-accent">Minggu:</span> 07:00 - 21:00</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="border border-border bg-bg-alt hover:border-accent/50 transition-colors">
+                        <button class="w-full flex justify-between items-center p-6 text-left font-display text-sm tracking-wide text-text-primary" onclick="toggleAccordion(2)">
+                            <span>APAKAH BUKA SAAT LIBUR NASIONAL?</span>
+                            <i id="icon-2" class="fas fa-plus text-accent text-xs transition-transform duration-300"></i>
+                        </button>
+                        <div id="content-2" class="hidden p-6 pt-0 text-text-secondary font-body border-t border-border/50">
+                            <p class="mt-4">Kami tetap buka di sebagian besar hari libur nasional. Info khusus akan selalu kami umumkan via media sosial.</p>
+                        </div>
+                    </div>
+
+                    <div class="border border-border bg-bg-alt hover:border-accent/50 transition-colors">
+                        <button class="w-full flex justify-between items-center p-6 text-left font-display text-sm tracking-wide text-text-primary" onclick="toggleAccordion(3)">
+                            <span>BATAS WAKTU LAST ORDER?</span>
+                            <i id="icon-3" class="fas fa-plus text-accent text-xs transition-transform duration-300"></i>
+                        </button>
+                        <div id="content-3" class="hidden p-6 pt-0 text-text-secondary font-body border-t border-border/50">
+                            <p class="mt-4">Makanan berat: 30 menit sebelum tutup. Minuman: 15 menit sebelum tutup.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 border-t border-b border-accent/20 bg-bg-alt relative overflow-hidden">
+            <div class="absolute inset-0 bg-brass-gradient opacity-5"></div>
+            <div class="max-w-4xl mx-auto px-6 text-center relative z-10">
+                <h2 class="font-heading text-5xl text-text-primary mb-6">Siap Mencicipi Kopi Terbaik?</h2>
+                <p class="font-body text-xl text-text-secondary mb-10 italic">"Pesan sekarang atau kunjungi ruang baca kami."</p>
+                
+                <div class="flex flex-col sm:flex-row justify-center gap-6">
+                    <a href="#" class="px-8 py-3 bg-accent text-bg font-display text-xs font-bold tracking-widest uppercase hover:bg-white transition-colors">
+                        <i class="fab fa-whatsapp mr-2"></i> Pesan via WhatsApp
+                    </a>
+                    <a href="#" class="px-8 py-3 border border-accent text-accent font-display text-xs font-bold tracking-widest uppercase hover:bg-accent hover:text-bg transition-colors">
+                        Lokasi Kami
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <footer class="bg-bg border-t border-border pt-20 pb-10 relative">
+            <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12 text-center md:text-left">
+                <div class="md:col-span-2">
+                    <h5 class="font-display text-2xl text-accent mb-6 tracking-widest">KOPI SENJA</h5>
+                    <p class="font-body text-text-secondary text-lg italic mb-6">"Where every sip tells a story."</p>
+                </div>
+                <div>
+                    <h6 class="font-display text-xs text-text-primary uppercase tracking-[0.2em] mb-6">Lokasi</h6>
+                    <p class="text-text-secondary font-body">Jalan Kopi No. 10<br>Jakarta Selatan</p>
+                </div>
+                <div>
+                    <h6 class="font-display text-xs text-text-primary uppercase tracking-[0.2em] mb-6">Kontak</h6>
+                    <p class="text-text-secondary font-body">+62 812 3456 7890<br>hello@kopisenja.com</p>
+                </div>
+            </div>
+            
+            <div class="max-w-6xl mx-auto px-6 mt-16 pt-8 border-t border-border/30 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="font-display text-[10px] text-text-muted tracking-widest">
+                    &copy; MMXXIV KOPI SENJA & RASA. ALL RIGHTS RESERVED.
+                </p>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-text-muted hover:text-accent transition-colors"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="text-text-muted hover:text-accent transition-colors"><i class="fab fa-tiktok"></i></a>
+                    <a href="#" class="text-text-muted hover:text-accent transition-colors"><i class="fab fa-facebook"></i></a>
+                </div>
+            </div>
+        </footer>
+
+    </main>
+
+    <div class="fixed bottom-6 right-6 z-50 flex flex-col gap-3">
+        <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="w-12 h-12 rounded-full border border-accent bg-bg flex items-center justify-center text-accent hover:bg-accent hover:text-bg transition-all duration-300 shadow-lg group">
+            <i class="fas fa-chevron-up group-hover:-translate-y-1 transition-transform"></i>
+        </button>
+        <a href="https://wa.me/6281234567890" target="_blank" class="w-12 h-12 rounded-full border border-[#25D366] bg-bg flex items-center justify-center text-[#25D366] hover:bg-[#25D366] hover:text-white transition-all duration-300 shadow-lg">
+            <i class="fab fa-whatsapp text-xl"></i>
+        </a>
+    </div>
+
+    <script>
+        // Toggle Mobile Menu
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+            } else {
+                menu.classList.add('hidden');
+            }
+        }
+
+        // Accordion Logic
+        function toggleAccordion(id) {
+            const content = document.getElementById(`content-${id}`);
+            const icon = document.getElementById(`icon-${id}`);
+            
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                icon.classList.remove('fa-plus');
+                icon.classList.add('fa-minus');
+            } else {
+                content.classList.add('hidden');
+                icon.classList.remove('fa-minus');
+                icon.classList.add('fa-plus');
+            }
+        }
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('bg-bg', 'shadow-lg');
+                nav.classList.remove('bg-bg/95');
+            } else {
+                nav.classList.remove('bg-bg', 'shadow-lg');
+                nav.classList.add('bg-bg/95');
+            }
+        });
+    </script>
+</body>
+</html>
